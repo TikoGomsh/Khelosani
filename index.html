@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<title>ხელოსანი — იპოვეთ ოსტატი ან საქმე</title>
+<meta name="claude:search" content="ქართულენოვანი პლატფორმა, სადაც მომხმარებელი პოულობს ხელოსანს (ელექტრიკოსი, სანტექნიკოსი, მშენებელი და სხვ.) და ხელოსანი პოულობს ახალ საქმეს. კატეგორიები, ხელოსნების პროფილები, განცხადებები და AI-ასისტენტი. წააგავს Fixly-ს ან Thumbtack-ს ტიპის სერვისების ბაზარს.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1c2733;--mute:#66707c;--pri:#1f3a5f;--onpri:#fff;--acc:#d98324;--line:#e2ddd2;--soft:#ece8df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12181f;--card:#1b2430;--ink:#e8e6e1;--mute:#9aa4af;--pri:#8fb3e0;--onpri:#10202f;--acc:#f0a04b;--line:#2b3644;--soft:#222c39}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12181f;--card:#1b2430;--ink:#e8e6e1;--mute:#9aa4af;--pri:#8fb3e0;--onpri:#10202f;--acc:#f0a04b;--line:#2b3644;--soft:#222c39}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans Georgian",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+.logo{font-weight:700;font-size:20px;color:var(--pri);display:flex;align-items:center;gap:9px;text-decoration:none;line-height:1.1}.logo small{display:none;font-size:11px;font-weight:400;color:var(--mute);margin-top:2px}@media(min-width:760px){.logo small{display:block}}.logo i{font-style:normal;color:var(--acc)}
+nav{display:flex;gap:4px}
+nav button{background:none;border:0;color:var(--mute);font:inherit;font-weight:500;padding:8px 10px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--soft);color:var(--ink)}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn.acc{background:var(--acc);color:#1b1206}
+.btn:disabled{opacity:.6}
+.hero{padding:28px 0 8px}
+h1{font-size:clamp(24px,5.5vw,38px);line-height:1.2;margin:0 0 8px;color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 18px;max-width:560px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+h2{font-size:19px;margin:26px 0 12px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--ink)}
+.cat:hover,.cat.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.cat b{display:block;font-size:26px;font-weight:400}.cat span{font-size:13px;font-weight:500}
+.ai{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px}
+.ai h2{margin:0 0 4px}.ai p{margin:0 0 10px;color:var(--mute);font-size:14px}
+textarea,input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+label{display:block;font-size:13px;font-weight:500;margin:10px 0 4px;color:var(--mute)}
+.res{margin-top:12px;background:var(--soft);border-radius:10px;padding:12px;font-size:14px}
+.res ul{margin:6px 0 10px;padding-left:20px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.filters input.q{grid-column:1/-1}
+.grid{display:grid;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:16px}
+.tag{display:inline-block;font-size:12px;font-weight:500;background:var(--soft);border-radius:20px;padding:2px 10px;margin-right:6px}
+.tag.ex{background:transparent;border:1px dashed var(--mute);color:var(--mute)}
+.meta{color:var(--mute);font-size:13px}
+.price{font-weight:700;color:var(--acc)}
+.card p{margin:2px 0;font-size:14px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mute);padding:32px 8px}
+.how{display:grid;gap:12px}
+@media(min-width:700px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.how b{color:var(--acc);font-size:22px}
+
+#ov{position:fixed;inset:0;background:rgba(10,16,24,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#ov.show{display:flex}
+.modal{background:var(--card);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){#ov{align-items:center}.modal{border-radius:18px}}
+.modal h2{margin:0 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.err{color:#c0392b;font-size:13px;min-height:18px;margin-top:6px}
+.hide{display:none}
+.band{background:linear-gradient(135deg,#1f3a5f,#2f5d8f);color:#fff;border-radius:18px;padding:26px 18px;margin-top:16px}
+.band h1{color:#fff}.band .sub{color:#d6e0ee}.band .btn.alt{color:#fff;border-color:#fff}
+.search{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;max-width:620px}.search select{background:var(--card)}.search .btn{grid-column:1/-1}
+@media(min-width:620px){.search{grid-template-columns:1fr 1fr auto}.search .btn{grid-column:auto}}
+.stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}.stats b{display:block;font-size:22px;color:#ffc069}.stats span{font-size:13px;color:#d6e0ee}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fav{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--mute)}.fav.on{color:#d64545}
+.tag.new{background:var(--acc);color:#1b1206}
+.chk{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--ink)}.chk input{width:auto}
+.foot{margin-top:40px;background:var(--soft);border-top:1px solid var(--line);padding:26px 0 14px;font-size:14px}
+.fg{display:grid;gap:20px}@media(min-width:700px){.fg{grid-template-columns:2fr 1fr 1fr}}
+.fg p{color:var(--mute);margin:8px 0 0}.fg b{display:block;margin-bottom:6px}
+.lnk{display:block;background:none;border:0;padding:3px 0;color:var(--mute);font:inherit;cursor:pointer;text-align:left}.lnk:hover{color:var(--acc)}
+.copy{margin-top:18px;color:var(--mute);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#home" data-t="home"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--pri)"/><path d="M6.5 18 18 8l11.5 10" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17.5V28h14V17.5" fill="none" stroke="var(--onpri)" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 26l7-7" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round"/><path d="M19 16.8l4.4 4.4" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"/></svg><span>ხელო<i>სანი</i><small>ოსტატები და საქმე ერთ სივრცეში</small></span></a>
+<nav><button data-t="home">მთავარი</button><button data-t="pros">ხელოსნები</button><button data-t="jobs">განცხადებები</button></nav>
+</div></header>
+
+<main class="wrap" id="main"></main>
+<footer class="foot"><div class="wrap fg"><div><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="var(--pri)"/><path d="M6.5 18 18 8l11.5 10" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17.5V28h14V17.5" fill="none" stroke="var(--onpri)" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 26l7-7" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round"/><path d="M19 16.8l4.4 4.4" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"/></svg><span>ხელო<i>სანი</i></span></div><p>პლატფორმა დამკვეთებისა და ხელოსნებისთვის. იპოვეთ სანდო ოსტატი ან ახალი საქმე.</p></div><div><b>დამკვეთებისთვის</b><button class="lnk" data-t="pros">ხელოსნების ძებნა</button><button class="lnk" data-a="job">განცხადების დამატება</button></div><div><b>ხელოსნებისთვის</b><button class="lnk" data-t="jobs">ღია განცხადებები</button><button class="lnk" data-a="pro">პროფილის შექმნა</button></div></div><div class="wrap copy">© 2026 ხელოსანი. ყველა უფლება დაცულია.</div></footer>
+
+<div id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+const CATS=[["⚡","ელექტრიკოსი"],["🔧","სანტექნიკოსი"],["🏗️","მშენებელი"],["🎨","მეღებავი-მლესავი"],["🪚","დურგალი"],["🧱","ფილის ჩამდები"],["❄️","კონდიციონერი / გათბობა"],["🚗","ავტომექანიკოსი"],["📺","ტექნიკის შემკეთებელი"],["🧹","დალაგება"],["🚚","გადაზიდვა"],["🌳","მებაღე"]];
+const CITIES=["თბილისი","ბათუმი","ქუთაისი","რუსთავი","გორი","ზუგდიდი","ფოთი","თელავი","სხვა"];
+const DEMO_PROS=[
+{id:"d1",name:"გიორგი მელაძე",cat:"ელექტრიკოსი",city:"თბილისი",exp:12,price:"30 ₾-დან",phone:"555000001",about:"გაყვანილობა, ამომრთველები, ელფარები, განათება. სამუშაოზე გარანტიით."},
+{id:"d2",name:"ნოდარ ბერიძე",cat:"სანტექნიკოსი",city:"ბათუმი",exp:9,price:"25 ₾-დან",phone:"555000002",about:"გაჟონვის აღმოფხვრა, ონკანების შეკეთება, ბოილერის მონტაჟი."},
+{id:"d3",name:"დავით კვარაცხელია",cat:"ფილის ჩამდები",city:"ქუთაისი",exp:15,price:"18 ₾ / კვ.მ",phone:"555000003",about:"სააბაზანოსა და სამზარეულოს მოპირკეთება, მათ შორის დიდი ფორმატის ფილებით."},
+{id:"d4",name:"ლევან ჯანელიძე",cat:"დურგალი",city:"თბილისი",exp:7,price:"შეთანხმებით",phone:"555000004",about:"ავეჯის დამზადება შეკვეთით, კარ-ფანჯრის შეკეთება."}];
+const DEMO_JOBS=[
+{id:"j1",title:"სააბაზანოს რემონტი",cat:"მშენებელი",city:"თბილისი",budget:"2000 ₾",desc:"სააბაზანოს სრული რემონტი მჭირდება: ფილა, სანტექნიკა, განათება. ფართი 6 კვ.მ-ია.",name:"მარიამი",phone:"555100001"},
+{id:"j2",title:"გაყვანილობის შეცვლა ორ ოთახიან ბინაში",cat:"ელექტრიკოსი",city:"ბათუმი",budget:"შეთანხმებით",desc:"ძველი ალუმინის გაყვანილობა უნდა შეიცვალოს სპილენძით. ბინის ფართია 55 კვ.მ.",name:"ზურაბი",phone:"555100002"},
+{id:"j3",title:"კონდიციონერის დამონტაჟება",cat:"კონდიციონერი / გათბობა",city:"ქუთაისი",budget:"150 ₾",desc:"ახალი 12-იანი სპლიტ-სისტემის მონტაჟია საჭირო მესამე სართულზე.",name:"ნინო",phone:"555100003"},
+{id:"j4",title:"ბინის გადაზიდვა",cat:"გადაზიდვა",city:"თბილისი",budget:"200 ₾",desc:"სამოთახიანი ბინის ავეჯი ერთი უბნიდან მეორეში უნდა გადავიტანო, საჭიროა მუშახელიც.",name:"გელა",phone:"555100004"}];
+
+let pros=[],jobs=[],real={pros:false,jobs:false},tab="home",fc="",fcity="",fq="",db=null,ai=null,aiOut=null;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon=c=>(CATS.find(x=>x[1]===c)||["🛠️"])[0];
+const fmtPh=p=>{const d=String(p).replace(/\D/g,"");return d.length===9?d.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,"$1 $2 $3 $4"):p};
+const telOf=p=>"tel:+995"+String(p).replace(/\D/g,"").slice(-9);
+
+function opts(list,first){return `<option value="">${first}</option>`+list.map(x=>`<option>${esc(x)}</option>`).join("")}
+function go(t,c){tab=t;if(c!==undefined)fc=c;try{location.hash=t}catch(e){}render();scrollTo(0,0)}
+
+let favs=[],fo=false,fs="";
+try{favs=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
+const isNew=x=>x.ts&&Date.now()-x.ts<2592e5;
+const isEx=k=>!(real[k]&&(k==="pros"?pros:jobs).length);
+const srcOf=k=>isEx(k)?(k==="pros"?DEMO_PROS:DEMO_JOBS):(k==="pros"?pros:jobs);
+const wa=p=>"https://wa.me/995"+String(p).replace(/\D/g,"").slice(-9);
+function head(x,ex){const f=favs.includes(x.id);return `<div class="top"><div><span class="tag">${icon(x.cat)} ${esc(x.cat)}</span>${ex?'<span class="tag ex">მაგალითი</span>':''}${isNew(x)?'<span class="tag new">ახალია</span>':''}</div><button class="fav ${f?"on":""}" data-a="fav" data-id="${esc(x.id)}" aria-label="რჩეულებში დამატება">${f?"♥":"♡"}</button></div>`}
+function proCard(p,ex){return `<div class="card">${head(p,ex)}<h3>${esc(p.name)}</h3><div class="meta">📍 ${esc(p.city)} · გამოცდილება: ${esc(p.exp)} წელი</div>
+<p>${esc(p.about)}</p><div class="price">${esc(p.price||"ფასი შეთანხმებით")}</div>
+<div class="row"><a class="btn" href="${telOf(p.phone)}">📞 ${esc(fmtPh(p.phone))}</a><a class="btn alt" href="${wa(p.phone)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`}
+function jobCard(j,ex){return `<div class="card">${head(j,ex)}<h3>${esc(j.title)}</h3><div class="meta">📍 ${esc(j.city)} · დამკვეთი: ${esc(j.name)}</div>
+<p>${esc(j.desc)}</p><div class="price">ბიუჯეტი: ${esc(j.budget||j.price||"შეთანხმებით")}</div>
+<div class="row"><a class="btn" href="${telOf(j.phone)}">📞 ${esc(fmtPh(j.phone))}</a><a class="btn alt" href="${wa(j.phone)}" target="_blank" rel="noopener">WhatsApp</a></div></div>`}
+function filt(list){return list.filter(x=>(!fc||x.cat===fc)&&(!fcity||x.city===fcity)&&(!fo||favs.includes(x.id))&&(!fq||JSON.stringify(x).toLowerCase().includes(fq.toLowerCase())))}
+function listHTML(k){const ex=isEx(k);let L=filt(srcOf(k));if(k==="pros"&&fs==="exp")L=[...L].sort((a,b)=>(+b.exp||0)-(+a.exp||0));
+ return L.length?L.map(x=>k==="pros"?proCard(x,ex):jobCard(x,ex)).join(""):'<div class="empty">ამ პირობებით ვერაფერი მოიძებნა. სცადეთ სხვა კატეგორია ან ქალაქი.</div>'}
+function listView(k){const P=k==="pros";
+ return `<div class="hero"><h1>${P?"იპოვეთ ხელოსანი":"ღია განცხადებები"}</h1>
+<p class="sub">${P?"აირჩიეთ მიმართულება, ნახეთ ოსტატის საკონტაქტო ინფორმაცია და დაუკავშირდით უშუალოდ.":"აირჩიეთ თქვენი პროფესიის შესაბამისი საქმე და დაუკავშირდით დამკვეთს."}</p>
+<div class="cta">${P?'<button class="btn acc" data-a="job">+ განცხადების დამატება</button>':'<button class="btn acc" data-a="pro">+ ხელოსნის პროფილის დამატება</button>'}</div></div>
+<div class="filters"><input class="q" id="fq" placeholder="ძებნა სიტყვით…" value="${esc(fq)}">
+<select id="fc">${opts(CATS.map(c=>c[1]),"ყველა კატეგორია")}</select><select id="fcity">${opts(CITIES,"ყველა ქალაქი")}</select>
+${P?'<select id="fs"><option value="">ჯერ ახლები</option><option value="exp">გამოცდილების მიხედვით</option></select>':'<span></span>'}
+<label class="chk"><input type="checkbox" id="fo" ${fo?"checked":""}> მხოლოდ რჩეულები ♥</label></div>
+<div class="grid" id="lst">${listHTML(k)}</div>`}
+function home(){const jl=srcOf("jobs").slice(0,2),ex=isEx("jobs");
+ return `<section class="band"><h1>იპოვეთ სანდო ხელოსანი ან ახალი საქმე</h1>
+<p class="sub">ვეხმარებით დამკვეთს სანდო ოსტატის პოვნაში, ხოლო ხელოსანს — ახალი საქმის მოძებნაში.</p>
+<div class="search"><select id="hc">${opts(CATS.map(c=>c[1]),"რომელი ხელოსანი გჭირდებათ?")}</select><select id="hcity">${opts(CITIES,"ყველა ქალაქი")}</select><button class="btn acc" data-a="search">ძებნა</button></div>
+<div class="cta"><button class="btn alt" data-t="jobs">ვეძებ საქმეს</button><button class="btn alt" data-a="pro">ხელოსნის პროფილის შექმნა</button></div>
+<div class="stats"><div><b>${CATS.length}</b><span>მიმართულება</span></div><div><b>${CITIES.length-1}+</b><span>ქალაქი</span></div><div><b>უფასო</b><span>განცხადების დამატება</span></div></div></section>
+<h2>აირჩიეთ მიმართულება</h2>
+<div class="cats">${CATS.map(c=>`<button class="cat" data-c="${esc(c[1])}"><b>${c[0]}</b><span>${esc(c[1])}</span></button>`).join("")}</div>
+<h2>როგორ მუშაობს</h2>
+<div class="how"><div><b>1</b><br>აირჩიეთ მიმართულება ან დაწერეთ განცხადება.</div><div><b>2</b><br>ნახეთ ხელოსნების პროფილები და საკონტაქტო ნომრები.</div><div><b>3</b><br>დაურეკეთ პირდაპირ და შეთანხმდით პირობებზე.</div></div>
+<h2>AI ასისტენტი</h2>
+<div class="ai"><p>აღწერეთ პრობლემა და Claude გეტყვით, რომელი ხელოსანი გჭირდებათ, რა უნდა მოამზადოთ და დაახლოებით რა ღირს.</p>
+<textarea id="aiq" placeholder="მაგ.: სააბაზანოში ჭერიდან წყალი წვეთავს და კედელზე ობი გაჩნდა…"></textarea>
+<div class="row"><button class="btn" id="aigo" ${ai?"":"disabled"}>${ai?"მირჩიე":"AI ამჟამად მიუწვდომელია"}</button></div><div id="aiout">${aiOut||""}</div></div>
+<h2>ახალი განცხადებები</h2><div class="grid">${jl.map(j=>jobCard(j,ex)).join("")}</div>
+<div class="row" style="margin-top:12px"><button class="btn alt" data-t="jobs">ყველა განცხადება</button></div>`}
+
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+ $("#main").innerHTML=tab==="pros"?listView("pros"):tab==="jobs"?listView("jobs"):home();
+ if($("#fc")){$("#fc").value=fc;$("#fcity").value=fcity}if($("#fs"))$("#fs").value=fs
+}
+
+/* ფორმები */
+function openForm(kind){
+ const isP=kind==="pro";
+ $("#modal").innerHTML=`<h2>${isP?"ხელოსნის პროფილი":"ახალი განცხადება"}</h2>
+<div class="meta">${isP?"თქვენი მონაცემები ყველა ვიზიტორს გამოუჩნდება.":"ხელოსნები მითითებულ ნომერზე დაგიკავშირდებიან."}</div>
+${isP?'':'<label>სათაური</label><input id="f_title" maxlength="80" placeholder="მაგ.: სააბაზანოს რემონტი">'}
+<label>${isP?"სახელი და გვარი":"თქვენი სახელი"}</label><input id="f_name" maxlength="60">
+<div class="two"><div><label>${isP?"პროფესია":"მიმართულება"}</label><select id="f_cat">${opts(CATS.map(c=>c[1]),"აირჩიე")}</select></div>
+<div><label>ქალაქი</label><select id="f_city">${opts(CITIES,"აირჩიე")}</select></div></div>
+<div class="two">${isP?'<div><label>გამოცდილება (წელი)</label><input id="f_exp" type="number" min="0" max="60"></div><div><label>ფასი</label><input id="f_price" maxlength="30" placeholder="მაგ.: 30 ₾-დან"></div>':'<div style="grid-column:1/-1"><label>ბიუჯეტი</label><input id="f_price" maxlength="30" placeholder="მაგ.: 500 ₾ ან შეთანხმებით"></div>'}</div>
+<label>${isP?"მოკლე აღწერა":"აღწერა"}</label><textarea id="f_desc" maxlength="500"></textarea>
+<label>ტელეფონის ნომერი (9 ციფრი)</label><input id="f_phone" inputmode="tel" placeholder="5XX XXX XXX">
+<div class="err" id="f_err"></div>
+<div class="row"><button class="btn" id="f_ok">გამოქვეყნება</button><button class="btn alt" id="f_x">გაუქმება</button></div>`;
+ $("#ov").classList.add("show");
+ $("#f_x").onclick=closeForm;
+ $("#f_ok").onclick=async()=>{
+  const v=id=>($("#"+id)?.value||"").trim(),err=m=>$("#f_err").textContent=m;
+  const d={name:v("f_name"),cat:v("f_cat"),city:v("f_city"),price:v("f_price"),phone:v("f_phone").replace(/\D/g,""),ts:Date.now()};
+  if(isP){d.about=v("f_desc");d.exp=v("f_exp")||0}else{d.title=v("f_title");d.desc=v("f_desc")}
+  if(!d.name||!d.cat||!d.city||(isP?!d.about:!d.title||!d.desc))return err("გთხოვთ, შეავსოთ ყველა ველი.");
+  if(d.phone.length!==9)return err("ტელეფონი უნდა შედგებოდეს 9 ციფრისგან.");
+  if(!db)return err("გამოსაქვეყნებლად საჭიროა ანგარიშით შესვლა და ჩაწერის უფლება.");
+  $("#f_ok").disabled=true;
+  try{await db.collection(isP?"pros":"jobs").add(d);closeForm();go(isP?"pros":"jobs",d.cat)}
+  catch(e){$("#f_ok").disabled=false;err("ვერ გამოქვეყნდა. შესაძლოა, ჩაწერის უფლება არ გაქვთ.")}
+ };
+}
+function closeForm(){$("#ov").classList.remove("show")}
+
+/* AI */
+async function askAI(){
+ const q=($("#aiq").value||"").trim();if(!q||!ai)return;
+ const out=$("#aiout"),b=$("#aigo");b.disabled=true;out.innerHTML='<div class="res">მუშავდება…</div>';
+ try{
+  const r=await ai.json(`შენ ხარ ქართული ხელოსნების პლატფორმის ასისტენტი. მომხმარებლის პრობლემა: "${q}". კატეგორიები: ${CATS.map(c=>c[1]).join(", ")}. დააბრუნე მხოლოდ JSON ქართულად: {"category":"ზუსტად ერთი კატეგორია სიიდან","title":"განცხადების მოკლე სათაური","summary":"1-2 წინადადება რა შეიძლება იყოს პრობლემა","prepare":["3 მოკლე რჩევა რა მოამზადოს","",""],"price_hint":"დაახლოებითი ფასის დიაპაზონი ლარში, გაუფრთხილე რომ სავარაუდოა"}`);
+  const cat=CATS.some(c=>c[1]===r.category)?r.category:"";
+  window._air={cat,title:r.title,desc:q};
+  out.innerHTML=`<div class="res"><b>${icon(cat)} ${esc(cat||"ხელოსანი")}</b><p>${esc(r.summary)}</p><ul>${(r.prepare||[]).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="meta">💰 ${esc(r.price_hint)}</div><div class="row"><button class="btn" data-a="aipost">განცხადების შექმნა</button><button class="btn alt" data-a="aifind">ხელოსნების ნახვა</button></div></div>`;
+  aiOut=out.innerHTML;
+ }catch(e){out.innerHTML='<div class="res">ვერ მოხერხდა, სცადეთ თავიდან.</div>'}
+ b.disabled=false;
+}
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-t],[data-c],[data-a]");
+ if(e.target.id==="ov")return closeForm();
+ if(!t)return;
+ if(t.dataset.t)go(t.dataset.t,"");
+ else if(t.dataset.c)go("pros",t.dataset.c);
+ else if(t.dataset.a==="job")openForm("job");
+ else if(t.dataset.a==="pro")openForm("pro");
+ else if(t.dataset.a==="aipost"){openForm("job");const a=window._air||{};$("#f_title").value=a.title||"";$("#f_desc").value=a.desc||"";if(a.cat)$("#f_cat").value=a.cat}
+ else if(t.dataset.a==="fav"){const id=t.dataset.id;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem("fav",JSON.stringify(favs))}catch(e){}render()}
+ else if(t.dataset.a==="search"){fc=$("#hc").value;fcity=$("#hcity").value;go("pros")}
+ else if(t.dataset.a==="aifind")go("pros",(window._air||{}).cat||"");
+});
+document.addEventListener("change",e=>{if(e.target.id==="fc"){fc=e.target.value;render()}if(e.target.id==="fcity"){fcity=e.target.value;render()}if(e.target.id==="fs"){fs=e.target.value;render()}if(e.target.id==="fo"){fo=e.target.checked;render()}});
+document.addEventListener("input",e=>{if(e.target.id==="fq"){fq=e.target.value;$("#lst").innerHTML=listHTML(tab)}});
+document.addEventListener("click",e=>{if(e.target.id==="aigo")askAI()});
+
+const h=(location.hash||"").slice(1);if(h==="pros"||h==="jobs")tab=h;
+render();
+
+(async()=>{
+ try{db=await claude.use("db")}catch(e){}
+ try{ai=await claude.use("sample")}catch(e){}
+ if(ai&&tab==="home"&&!$("#aiq")?.value)render();
+ if(db){
+  const sub=(name,set)=>db.collection(name).onSnapshot(s=>{if(s.metadata&&s.metadata.fromCache&&!s.docs.length)return;set(s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ts||0)-(a.ts||0)));real[name]=true;if(!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))render()},()=>{});
+  sub("pros",x=>pros=x);sub("jobs",x=>jobs=x);
+ }
+})();
+</script>
+</body>
+</html>
